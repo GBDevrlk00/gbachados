@@ -72,6 +72,14 @@ create table if not exists public.admins (
   created_at  timestamptz not null default now()
 );
 
+-- Favoritos: exigem conta. Cada linha pertence a um usuário do Supabase Auth.
+create table if not exists public.favorites (
+  user_id     uuid not null references auth.users(id) on delete cascade,
+  product_id  uuid not null references public.products(id) on delete cascade,
+  created_at  timestamptz not null default now(),
+  primary key (user_id, product_id)
+);
+
 -- Configurações do site (redes sociais, contato)
 create table if not exists public.settings (
   key    text primary key check (key in ('contact_email','instagram','facebook','youtube','tiktok','telegram','whatsapp','x')),
@@ -88,6 +96,7 @@ create index if not exists products_featured_idx       on public.products (is_fe
 create index if not exists products_name_trgm_idx      on public.products using gin (name gin_trgm_ops);
 create index if not exists clicks_clicked_at_idx       on public.clicks (clicked_at desc);
 create index if not exists clicks_product_idx          on public.clicks (product_id);
+create index if not exists favorites_user_idx on public.favorites (user_id, created_at desc);
 create index if not exists clicks_platform_idx         on public.clicks (platform);
 
 -- ---------- FUNÇÕES / TRIGGERS ----------------------------------------
@@ -132,11 +141,12 @@ alter table public.clicks     enable row level security;
 alter table public.banners    enable row level security;
 alter table public.admins     enable row level security;
 alter table public.settings   enable row level security;
+alter table public.favorites  enable row level security;
 
 -- Limpa políticas antigas (permite reexecutar o script)
 do $$ declare r record; begin
   for r in select schemaname, tablename, policyname from pg_policies
-           where schemaname = 'public' and tablename in ('categories','products','clicks','banners','admins','settings')
+           where schemaname = 'public' and tablename in ('categories','products','clicks','banners','admins','settings','favorites')
   loop execute format('drop policy %I on %I.%I', r.policyname, r.schemaname, r.tablename); end loop;
 end $$;
 
@@ -155,6 +165,11 @@ create policy "admin all settings"   on public.settings   for all to authenticat
 -- Cliques: somente administradores leem; ninguém insere direto (só register_click)
 create policy "admin read clicks" on public.clicks for select to authenticated using (public.is_admin());
 
+-- Favoritos: só usuários logados, e apenas as próprias linhas (visitantes anônimos não têm acesso)
+create policy "own favorites select" on public.favorites for select to authenticated using (user_id = auth.uid());
+create policy "own favorites insert" on public.favorites for insert to authenticated with check (user_id = auth.uid());
+create policy "own favorites delete" on public.favorites for delete to authenticated using (user_id = auth.uid());
+
 -- Admins: cada usuário vê a própria linha; administradores veem a lista.
 -- Ninguém altera por aqui — novos admins são inseridos via SQL Editor (ver README).
 create policy "read admins" on public.admins for select to authenticated using (user_id = auth.uid() or public.is_admin());
@@ -162,10 +177,11 @@ create policy "read admins" on public.admins for select to authenticated using (
 -- ---------- PERMISSÕES (GRANTs mínimos) -------------------------------
 -- Projetos novos do Supabase NÃO dão acesso automático às tabelas: sem estes GRANTs a API
 -- responde "permission denied". O RLS acima continua decidindo QUAIS linhas cada um vê.
-revoke all on public.categories, public.products, public.clicks, public.banners, public.admins, public.settings from anon, authenticated;
+revoke all on public.categories, public.products, public.clicks, public.banners, public.admins, public.settings, public.favorites from anon, authenticated;
 grant select on public.categories, public.products, public.banners, public.settings to anon;
 grant select, insert, update, delete on public.categories, public.products, public.banners, public.settings to authenticated;
 grant select on public.clicks, public.admins to authenticated;
+grant select, insert, delete on public.favorites to authenticated;
 
 -- ---------- STORAGE (imagens) -----------------------------------------
 

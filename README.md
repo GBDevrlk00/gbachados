@@ -35,6 +35,7 @@ A chave `service_role` **não é usada** e nunca deve ir para o site. Nenhum seg
 
 ## Como funciona
 - **Visitantes** só leem produtos `published`, categorias e banners ativos (RLS). Não escrevem nada.
+- **Favoritos**: exigem conta de cliente. Ficam na tabela `favorites` (RLS: cada usuário só lê/grava as próprias linhas; visitantes anônimos não têm acesso). Sem login, o coração leva ao cadastro e o produto é salvo logo após entrar. **Se o projeto já existia, rode o `schema.sql` de novo** para criar a tabela.
 - **Cliques**: o botão “Ir para a oferta” chama a função `register_click` (no banco), que grava o clique e devolve o link — só para produtos publicados, e a plataforma vem do banco. Ninguém insere direto em `clicks`.
 - **Admin**: login por e-mail/senha (Supabase Auth, senha com hash). Toda escrita é validada pelo **RLS via `is_admin()`** no servidor; a verificação no navegador é só de usabilidade.
 - **Links de afiliado**: o admin cola o link gerado no programa oficial. O sistema aceita só `https` e domínios oficiais da plataforma escolhida (validado no painel **e** por `CHECK` no banco). Nada é inventado.

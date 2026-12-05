@@ -505,7 +505,7 @@ body:not(.pub) .login .lback{margin-top:18px;font-size:.85rem}body:not(.pub) .lo
 'use strict';
 const CFG = window.GB_CONFIG || {};
 const CONFIGURED = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && !/SEU_|YOUR_/i.test(CFG.SUPABASE_URL + CFG.SUPABASE_ANON_KEY) && window.supabase);
-const S = { sb: null, user: null, isAdmin: false, cats: [], settings: {} };
+const S = { sb: null, user: null, isAdmin: false, cats: [], settings: {}, favs: new Set() };
 const SITE = 'GB Achados';
 const PLAT = { shopee: 'Shopee', mercadolivre: 'Mercado Livre' };
 
@@ -571,13 +571,25 @@ async function loadShared() {
   const [c, s] = await Promise.all([S.sb.from('categories').select('*').eq('status', 'active').order('name'), S.sb.from('settings').select('*')]);
   S.cats = c.data || []; S.settings = Object.fromEntries((s.data || []).map(x => [x.key, x.value]));
 }
-async function setUser(u) { S.user = u || null; S.isAdmin = false; if (u) { const { data } = await S.sb.from('admins').select('user_id').eq('user_id', u.id).maybeSingle(); S.isAdmin = !!data; } }
+async function loadFavs() {
+  S.favs = new Set(); if (!S.user) return;
+  const { data } = await S.sb.from('favorites').select('product_id').eq('user_id', S.user.id).order('created_at', { ascending: false }).limit(500);
+  S.favs = new Set((data || []).map(x => x.product_id));
+}
+async function setUser(u) { S.user = u || null; S.isAdmin = false; S.favs = new Set(); if (u) { const { data } = await S.sb.from('admins').select('user_id').eq('user_id', u.id).maybeSingle(); S.isAdmin = !!data; try { await loadFavs(); } catch (e) { console.error(e); } } }
+/* Favoritos exigem conta: só existem no servidor (tabela favorites, RLS por usuário). */
+const safeNext = () => { const n = new URLSearchParams(location.search).get('next') || ''; return /^\/(?!\/)[\w\-\/?=&%.]*$/.test(n) && !n.startsWith('/entrar') ? n : ''; };
+const authUrl = aba => { const q = new URLSearchParams(); if (aba) q.set('aba', aba); const n = safeNext(); if (n) q.set('next', n); return '/entrar' + (q.toString() ? '?' + q : ''); };
+async function afterAuth(fallback = '/conta') {
+  let pend = null; try { pend = sessionStorage.getItem('gb_pending_fav'); sessionStorage.removeItem('gb_pending_fav'); } catch { }
+  if (pend && /^[0-9a-f-]{36}$/i.test(pend)) { try { const { error } = await S.sb.from('favorites').insert({ user_id: S.user.id, product_id: pend }); if (!error) { S.favs.add(pend); toast('Produto salvo nos favoritos.'); } } catch { } }
+  go(safeNext() || fallback, true);
+}
 
 /* ---------- layout público ---------- */
 const SOCIALS = { instagram: ['IG', 'Instagram'], facebook: ['FB', 'Facebook'], youtube: ['YT', 'YouTube'], tiktok: ['TT', 'TikTok'], telegram: ['TG', 'Telegram'], whatsapp: ['WA', 'WhatsApp'], x: ['X', 'X'] };
 const socials = () => Object.entries(SOCIALS).filter(([k]) => isHttps(S.settings[k])).map(([k, [a, n]]) => `<a href="${esc(S.settings[k])}" target="_blank" rel="noopener noreferrer" aria-label="${n}">${a}</a>`).join('');
-const favs = () => { try { const a = JSON.parse(localStorage.getItem('gb_fav') || '[]'); return Array.isArray(a) ? a.filter(x => typeof x === 'string') : []; } catch { return []; } };
-const saveFavs = a => { try { localStorage.setItem('gb_fav', JSON.stringify(a.slice(0, 200))); } catch { } };
+const favs = () => [...S.favs];
 const CAT_IMG = Object.fromEntries(['eletronicos', 'decoracao', 'esportes', 'roupas', 'acessorios', 'outros'].map(k => [k, `/cat-${k}.webp`]));
 const catImg = c => c.image_url || CAT_IMG[c.slug] || '';
 const catIcon = n => { n = (n || '').toLowerCase(); return /eletr[oô]nic|tecnolog|celular/.test(n) ? 'phone' : /inform/.test(n) ? 'laptop' : /game/.test(n) ? 'gamepad' : /moda|roupa|camis/.test(n) ? 'shirt' : /barba|cuidad|beleza|perfum/.test(n) ? 'drop' : /rel[oó]gio/.test(n) ? 'watch' : /acess/.test(n) ? 'headphones' : /esporte|fitness|academia/.test(n) ? 'dumbbell' : /ferrament/.test(n) ? 'wrench' : /eletrod/.test(n) ? 'plug' : 'tag'; };
@@ -586,7 +598,7 @@ const userBtn = () => S.user
   ? `<a class="ubtn on" href="/conta" data-link aria-label="Minha conta"><span class="av">${esc(userName().charAt(0).toUpperCase() || 'G')}</span><span class="t">Minha conta</span></a>`
   : `<a class="ubtn" href="/entrar" data-link aria-label="Entrar ou cadastrar">${ic('user')}<span class="t">Entrar</span></a>`;
 function header() {
-  const p = location.pathname, q = new URLSearchParams(location.search).get('q') || '', n = favs().length, on = x => p === x ? 'on' : '';
+  const p = location.pathname, q = new URLSearchParams(location.search).get('q') || '', n = S.user ? S.favs.size : 0, on = x => p === x ? 'on' : '';
   const cats = S.cats.map(c => `<a href="/categoria/${esc(c.slug)}" data-link>${ic(catIcon(c.name))}${esc(c.name)}</a>`).join('');
   return `<header class="site"><div class="wrap hd">
  <a class="logo" href="/" data-link aria-label="GB Achados — página inicial"><img src="/logo-light.png" alt="GB Achados" width="78" height="45"></a>
@@ -608,10 +620,10 @@ const shell = inner => { document.body.classList.add('pub'); $('#app').innerHTML
 
 const skeleton = () => `<div class="wrap"><div class="page-h"><div class="sk" style="min-height:40px;max-width:300px"></div></div><div class="grid">${'<div class="sk"></div>'.repeat(8)}</div></div>`;
 function card(p, i = 0) {
-  const d = discount(p), c = p.categories, f = favs().includes(p.id);
+  const d = discount(p), c = p.categories, f = S.favs.has(p.id);
   return `<article class="card" style="animation-delay:${Math.min(i, 8) * 40}ms"><div class="card-img"><a href="/produto/${esc(p.slug)}" data-link tabindex="-1" aria-hidden="true">
  <img src="${esc(p.image_url)}" alt="" loading="lazy" decoding="async" width="300" height="300"></a>${d ? `<span class="badge">-${d}%</span>` : ''}
- <button class="fav ${f ? 'on' : ''}" data-action="fav" data-id="${p.id}" aria-pressed="${f}" aria-label="Favoritar: ${esc(p.name)}">${ic('heart')}</button><span class="plat ${p.platform}">${PLAT[p.platform]}</span></div>
+ <button class="fav ${f ? 'on' : ''}" data-action="fav" data-id="${p.id}" aria-pressed="${f}" aria-label="${f ? 'Remover dos favoritos' : 'Favoritar'}: ${esc(p.name)}">${ic('heart')}</button><span class="plat ${p.platform}">${PLAT[p.platform]}</span></div>
  <div class="card-b"><h3><a href="/produto/${esc(p.slug)}" data-link>${esc(p.name)}</a></h3><span class="cat">${esc(c?.name || 'Oferta')}</span>
  <div class="price">${d ? `<s>${brl(p.previous_price)}</s>` : ''}<b>${brl(p.current_price)}</b></div>
  <a class="btn btn-red btn-sm" href="/produto/${esc(p.slug)}" data-link aria-label="Ver oferta: ${esc(p.name)}">${ic('bag')} Ver oferta</a></div></article>`;
@@ -687,9 +699,14 @@ async function pgCatalog({ daily = false, catSlug = null, title = 'Todas as ofer
 }
 async function pgFavorites() {
   setMeta({ title: 'Favoritos', noindex: true }); shell(skeleton());
-  const ids = favs(); if (!S.sb) return shell(setupNotice());
+  if (!S.sb) return shell(setupNotice());
+  if (!S.user) return shell(`<div class="wrap"><div class="crumbs"><a href="/" data-link>Início</a> › Favoritos</div><div class="page-h"><h1>Meus favoritos</h1></div>
+  <div class="empty"><h3>Entre para ver seus favoritos</h3><p>Para salvar e acessar favoritos em qualquer aparelho, você precisa ter uma conta gratuita.</p>
+  <a class="btn btn-red" href="/entrar?next=/favoritos" data-link>Entrar</a> <a class="btn btn-ghost" href="/entrar?aba=cadastro&next=/favoritos" data-link>Criar conta</a></div></div>`);
+  try { await loadFavs(); } catch (e) { toast(errMsg(e), 'err'); }
+  const ids = favs();
   let rows = []; try { if (ids.length) { const { data, error } = await S.sb.from('products').select(SELECT).eq('status', 'published').in('id', ids); if (error) throw error; rows = data || []; } } catch (e) { toast(errMsg(e), 'err'); }
-  shell(`<div class="wrap"><div class="crumbs"><a href="/" data-link>Início</a> › Favoritos</div><div class="page-h"><h1>Meus favoritos</h1><p>Salvos neste aparelho.</p></div>
+  shell(`<div class="wrap"><div class="crumbs"><a href="/" data-link>Início</a> › Favoritos</div><div class="page-h"><h1>Meus favoritos</h1><p>Salvos na sua conta.</p></div>
   ${rows.length ? `<div class="grid">${rows.map(card).join('')}</div>` : `<div class="empty"><h3>Nenhum favorito ainda</h3><p>Toque no coração de um produto para salvá-lo aqui.</p><a class="btn btn-red" href="/ofertas" data-link>Ver ofertas</a></div>`}</div>`);
 }
 
@@ -717,7 +734,7 @@ async function pgProduct(slug) {
 const STATIC = {
   sobre: ['Sobre o GB Achados', `<p>O GB Achados é um portal de ofertas voltado ao público masculino. Selecionamos produtos da Shopee e do Mercado Livre — tecnologia, moda, cuidados pessoais, relógios, games e mais — para que você encontre boas oportunidades em um só lugar.</p><p><b>Descubra. Aproveite. Economize.</b></p><p>O GB Achados não vende produtos: ao clicar em “Ir para a oferta” você é levado à loja oficial, onde a compra é concluída e onde valem os preços, prazos, garantias e políticas da própria plataforma.</p>`],
   contato: ['Contato', null],
-  privacidade: ['Política de privacidade', `<p>Respeitamos a sua privacidade. Este site não exige cadastro de visitantes e <b>não coleta dados pessoais</b> como nome, e-mail ou CPF.</p><h2>O que registramos</h2><p>Ao clicar em uma oferta, registramos apenas o produto, a plataforma e a data/hora do clique, para fins estatísticos. Não armazenamos seu IP nem informações que identifiquem você.</p><h2>Sites de terceiros</h2><p>Ao ser direcionado à Shopee ou ao Mercado Livre, passam a valer as políticas de privacidade dessas plataformas, que podem usar cookies próprios e de afiliados.</p><h2>Área administrativa</h2><p>Administradores autenticados têm sessão protegida pelo Supabase Auth.</p><p><i>Revise este texto com um profissional jurídico para adequá-lo à LGPD e à sua operação.</i></p>`],
+  privacidade: ['Política de privacidade', `<p>Respeitamos a sua privacidade. Navegar e ver ofertas não exige cadastro. Para <b>salvar favoritos</b> é necessário criar uma conta gratuita, e para isso guardamos seu nome, e-mail (e a senha, sempre criptografada) e a lista de produtos favoritados. Não coletamos CPF.</p><h2>O que registramos</h2><p>Ao clicar em uma oferta, registramos apenas o produto, a plataforma e a data/hora do clique, para fins estatísticos. Os cliques em ofertas não são associados à sua conta nem ao seu IP.</p><h2>Sites de terceiros</h2><p>Ao ser direcionado à Shopee ou ao Mercado Livre, passam a valer as políticas de privacidade dessas plataformas, que podem usar cookies próprios e de afiliados.</p><h2>Área administrativa</h2><p>Administradores autenticados têm sessão protegida pelo Supabase Auth.</p><p><i>Revise este texto com um profissional jurídico para adequá-lo à LGPD e à sua operação.</i></p>`],
   termos: ['Termos de uso', `<p>Ao usar o GB Achados você concorda com estes termos.</p><h2>Natureza do serviço</h2><p>O GB Achados é um divulgador de ofertas. Não somos responsáveis pela venda, entrega, garantia ou atendimento dos produtos, que são de responsabilidade das lojas.</p><h2>Preços e disponibilidade</h2><p>Os valores exibidos refletem o momento do cadastro/atualização e podem mudar ou acabar sem aviso. O preço válido é sempre o exibido na loja no momento da compra.</p><h2>Propriedade</h2><p>Marcas e imagens de produtos pertencem aos seus respectivos titulares.</p><p><i>Revise este texto com um profissional jurídico.</i></p>`],
   afiliados: ['Aviso de afiliados', `<p>O GB Achados participa de programas de afiliados da <b>Shopee</b> e do <b>Mercado Livre</b>. Isso significa que <b>podemos receber uma comissão pela compra realizada através dos links deste site, sem custo adicional para você</b>.</p><p>Os cliques registrados em nosso painel não representam vendas ou comissões confirmadas; essas informações são consultadas apenas nos painéis oficiais dos programas.</p><p>Nossa seleção de produtos busca relevância e boas oportunidades, mas a existência de comissão pode influenciar quais ofertas divulgamos.</p>`]
 };
@@ -758,13 +775,13 @@ const admLoading = t => admShell('<div class="sk"></div>', t);
 /* ---------- cadastro / login de clientes ---------- */
 function pgAuth() {
   const tab = new URLSearchParams(location.search).get('aba') === 'cadastro' ? 'cadastro' : 'entrar';
-  if (S.user) return go('/conta', true);
+  if (S.user) return go(safeNext() || '/conta', true);
   setMeta({ title: tab === 'cadastro' ? 'Criar conta' : 'Entrar', noindex: true });
   const off = S.sb ? '' : '<div class="notice">Configure o <code>config.js</code> com as chaves do Supabase para habilitar o cadastro e o login.</div>';
   shell(`<section class="auth"><div class="wrap"><div class="auth-card">
-   <div class="auth-tabs" role="tablist"><a role="tab" aria-selected="${tab === 'entrar'}" class="${tab === 'entrar' ? 'on' : ''}" href="/entrar" data-link>Entrar</a><a role="tab" aria-selected="${tab === 'cadastro'}" class="${tab === 'cadastro' ? 'on' : ''}" href="/entrar?aba=cadastro" data-link>Criar conta</a></div>
+   <div class="auth-tabs" role="tablist"><a role="tab" aria-selected="${tab === 'entrar'}" class="${tab === 'entrar' ? 'on' : ''}" href="${authUrl()}" data-link>Entrar</a><a role="tab" aria-selected="${tab === 'cadastro'}" class="${tab === 'cadastro' ? 'on' : ''}" href="${authUrl('cadastro')}" data-link>Criar conta</a></div>
    <h1>${tab === 'cadastro' ? 'Crie sua conta' : 'Bem-vindo de volta'}</h1>
-   <p class="auth-sub">${tab === 'cadastro' ? 'Cadastro gratuito. Em poucos segundos você acompanha as melhores ofertas.' : 'Entre para acessar sua conta no GB Achados.'}</p>${off}
+   <p class="auth-sub">${tab === 'cadastro' ? 'Cadastro gratuito. Em poucos segundos você acompanha as melhores ofertas.' : 'Entre para acessar sua conta no GB Achados.'}${safeNext() ? '<div class="notice" style="margin-top:14px">Para salvar favoritos é necessário entrar ou criar uma conta.</div>' : ''}</p>${off}
    ${tab === 'cadastro' ? `<form data-form="signup" novalidate>
     <label class="af"><span>Nome</span><input name="name" type="text" autocomplete="name" placeholder="Como devemos te chamar?" maxlength="60" required></label>
     <label class="af"><span>E-mail</span><input name="email" type="email" autocomplete="email" placeholder="voce@email.com" maxlength="120" required></label>
@@ -773,13 +790,13 @@ function pgAuth() {
     <label class="ack"><input type="checkbox" name="terms" required><span>Li e aceito os <a href="/pagina/termos" data-link>Termos de uso</a> e a <a href="/pagina/privacidade" data-link>Política de privacidade</a>.</span></label>
     <p class="err-t" role="alert"></p><p class="ok-t" role="status"></p>
     <button class="btn btn-red btn-lg" ${S.sb ? '' : 'disabled'}>Criar minha conta</button></form>
-    <p class="auth-alt">Já tem conta? <a href="/entrar" data-link>Entrar</a></p>`
+    <p class="auth-alt">Já tem conta? <a href="${authUrl()}" data-link>Entrar</a></p>`
    : `<form data-form="signin" novalidate>
     <label class="af"><span>E-mail</span><input name="email" type="email" autocomplete="username" placeholder="voce@email.com" maxlength="120" required></label>
     <label class="af"><span>Senha</span><input name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required></label>
     <p class="err-t" role="alert"></p><p class="ok-t" role="status"></p>
     <button class="btn btn-red btn-lg" ${S.sb ? '' : 'disabled'}>Entrar</button></form>
-    <p class="auth-alt">Ainda não tem conta? <a href="/entrar?aba=cadastro" data-link>Criar conta grátis</a></p>`}
+    <p class="auth-alt">Ainda não tem conta? <a href="${authUrl('cadastro')}" data-link>Criar conta grátis</a></p>`}
   </div></div></section>`);
 }
 function pgAccount() {
@@ -984,14 +1001,22 @@ document.addEventListener('click', async e => {
     else if (act === 'menu') { const m = $('#mnav'), o = m.classList.toggle('open'); b.setAttribute('aria-expanded', o); }
     else if (act === 'dd') { const w = b.closest('.ddw'), o = w.classList.toggle('open'); b.setAttribute('aria-expanded', o); }
     else if (act === 'filters') $('#ff').classList.toggle('open');
-    else if (act === 'fav') { let a = favs(); const on = !a.includes(id); a = on ? [id, ...a] : a.filter(x => x !== id); saveFavs(a);
+    else if (act === 'fav') {
+      if (!S.user) { try { sessionStorage.setItem('gb_pending_fav', id); } catch { }
+        toast('Crie uma conta ou entre para salvar favoritos.', 'err');
+        const nx = location.pathname === '/favoritos' ? '/favoritos' : location.pathname + location.search;
+        return go('/entrar?aba=cadastro&next=' + encodeURIComponent(nx)); }
+      const on = !S.favs.has(id); b.disabled = true;
+      try { const { error } = on ? await S.sb.from('favorites').insert({ user_id: S.user.id, product_id: id }) : await S.sb.from('favorites').delete().eq('user_id', S.user.id).eq('product_id', id);
+        if (error && !(on && error.code === '23505')) throw error; } finally { b.disabled = false; }
+      on ? S.favs.add(id) : S.favs.delete(id);
       $$(`[data-action=fav][data-id="${id}"]`).forEach(x => { x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
-      const n = $('#favN'); if (n) { n.textContent = a.length; n.hidden = !a.length; }
+      const n = $('#favN'); if (n) { n.textContent = S.favs.size; n.hidden = !S.favs.size; }
       if (!on && location.pathname === '/favoritos') { b.closest('.card')?.remove(); if (!$('.grid .card')) pgFavorites(); } else toast(on ? 'Salvo nos favoritos.' : 'Removido dos favoritos.'); }
     else if (act === 'side') $('#side').classList.toggle('open');
     else if (act === 'close') b.closest('.modal-bg').remove();
     else if (act === 'go') await goOffer(b);
-    else if (act === 'logout') { await S.sb.auth.signOut(); S.user = null; S.isAdmin = false; toast('Você saiu.'); go(location.pathname.startsWith('/admin') ? '/admin/login' : '/'); }
+    else if (act === 'logout') { await S.sb.auth.signOut(); S.user = null; S.isAdmin = false; S.favs = new Set(); toast('Você saiu.'); go(location.pathname.startsWith('/admin') ? '/admin/login' : '/'); }
     else if (act === 'toggle') { const f = b.dataset.field, cur = b.dataset.v; const val = f === 'status' ? (cur === 'published' ? 'paused' : 'published') : cur !== 'true';
       const { error } = await S.sb.from('products').update({ [f]: val }).eq('id', id); if (error) throw error; toast('Atualizado.'); admProducts(); }
     else if (act === 'delprod') { if (await ask(`Excluir “${b.dataset.name}”? Esta ação não pode ser desfeita.`, 'Excluir')) { const { error } = await S.sb.from('products').delete().eq('id', id); if (error) throw error; toast('Produto excluído.'); admProducts(); } }
@@ -1026,14 +1051,14 @@ document.addEventListener('submit', async e => {
     else if (k === 'signin') { const b = $('button', f); b.disabled = true; setErr('');
       const { data, error } = await S.sb.auth.signInWithPassword({ email: fd.get('email').trim(), password: fd.get('password') });
       if (error) { b.disabled = false; return setErr(/confirm/i.test(error.message) ? 'Confirme seu e-mail antes de entrar (veja sua caixa de entrada).' : 'E-mail ou senha incorretos.'); }
-      await setUser(data.user); toast('Bem-vindo!'); go('/conta'); }
+      await setUser(data.user); toast('Bem-vindo!'); await afterAuth(); }
     else if (k === 'signup') { const b = $('button', f), name = fd.get('name').trim(), email = fd.get('email').trim(), pw = fd.get('password'); setErr(''); $('.ok-t', f).textContent = '';
       if (name.length < 2) return setErr('Informe seu nome.'); if (!/^\S+@\S+\.\S+$/.test(email)) return setErr('Informe um e-mail válido.');
       if (pw.length < 8) return setErr('A senha precisa ter pelo menos 8 caracteres.'); if (pw !== fd.get('password2')) return setErr('As senhas não coincidem.'); if (!fd.get('terms')) return setErr('Aceite os termos para continuar.');
       b.disabled = true;
-      const { data, error } = await S.sb.auth.signUp({ email, password: pw, options: { data: { name }, emailRedirectTo: location.origin + '/entrar' } });
+      const { data, error } = await S.sb.auth.signUp({ email, password: pw, options: { data: { name }, emailRedirectTo: location.origin + authUrl() } });
       if (error) { b.disabled = false; return setErr(/registered|already/i.test(error.message) ? 'Este e-mail já tem cadastro. Use "Entrar".' : /signups.*disabled/i.test(error.message) ? 'Cadastros estão temporariamente desativados.' : /password/i.test(error.message) ? 'Senha muito fraca. Use letras e números.' : 'Não foi possível criar a conta. Tente novamente.'); }
-      if (data.session) { await setUser(data.user); toast('Conta criada! Bem-vindo.'); go('/conta'); }
+      if (data.session) { await setUser(data.user); toast('Conta criada! Bem-vindo.'); await afterAuth(); }
       else if (data.user && data.user.identities && !data.user.identities.length) { b.disabled = false; setErr('Este e-mail já tem cadastro. Use "Entrar".'); }
       else { $('.ok-t', f).textContent = 'Conta criada! Enviamos um e-mail de confirmação: abra-o para ativar o acesso.'; f.reset(); b.disabled = false; } }
     else if (k === 'profile') { const name = fd.get('name').trim(); if (name.length < 2) return setErr('Informe seu nome (mínimo 2 letras).'); const b = $('button', f); b.disabled = true;
@@ -1079,7 +1104,7 @@ window.addEventListener('popstate', route);
   if (CONFIGURED) {
     try { S.sb = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
       const { data } = await S.sb.auth.getSession(); await setUser(data.session?.user); await loadShared();
-      S.sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { S.user = null; S.isAdmin = false; } });
+      S.sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { S.user = null; S.isAdmin = false; S.favs = new Set(); } });
     } catch (e) { console.error(e); }
   }
   route();
