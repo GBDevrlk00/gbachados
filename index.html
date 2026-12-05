@@ -774,25 +774,10 @@ const admLoading = t => admShell('<div class="sk"></div>', t);
 
 /* ---------- cadastro / login de clientes ---------- */
 function pgAuth() {
-  const aba = new URLSearchParams(location.search).get('aba'), tab = aba === 'cadastro' ? 'cadastro' : 'entrar', mode = aba === 'recuperar' || aba === 'redefinir' ? aba : '';
-  if (S.user && mode !== 'redefinir') return go(safeNext() || '/conta', true);
-  setMeta({ title: mode === 'recuperar' ? 'Recuperar senha' : mode === 'redefinir' ? 'Nova senha' : tab === 'cadastro' ? 'Criar conta' : 'Entrar', noindex: true });
+  const tab = new URLSearchParams(location.search).get('aba') === 'cadastro' ? 'cadastro' : 'entrar';
+  if (S.user) return go(safeNext() || '/conta', true);
+  setMeta({ title: tab === 'cadastro' ? 'Criar conta' : 'Entrar', noindex: true });
   const off = S.sb ? '' : '<div class="notice">Configure o <code>config.js</code> com as chaves do Supabase para habilitar o cadastro e o login.</div>';
-  if (mode) return shell(`<section class="auth"><div class="wrap"><div class="auth-card">
-   <h1>${mode === 'recuperar' ? 'Esqueceu a senha?' : 'Crie uma nova senha'}</h1>
-   <p class="auth-sub">${mode === 'recuperar' ? 'Informe o e-mail da sua conta e enviaremos um link para você criar uma nova senha.' : (S.user ? 'Digite a nova senha para a sua conta.' : 'Este link expirou ou já foi usado. Peça um novo link para recuperar a senha.')}</p>${off}
-   ${mode === 'recuperar' ? `<form data-form="recover" novalidate>
-    <label class="af"><span>E-mail</span><input name="email" type="email" autocomplete="username" placeholder="voce@email.com" maxlength="120" required></label>
-    <p class="err-t" role="alert"></p><p class="ok-t" role="status"></p>
-    <button class="btn btn-red btn-lg" ${S.sb ? '' : 'disabled'}>Enviar link</button></form>
-    <p class="auth-alt"><a href="${authUrl()}" data-link>Voltar para entrar</a></p>`
-   : S.user ? `<form data-form="reset" novalidate>
-    <label class="af"><span>Nova senha</span><input name="pw" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" minlength="8" maxlength="72" required></label>
-    <label class="af"><span>Confirmar nova senha</span><input name="pw2" type="password" autocomplete="new-password" placeholder="Repita a senha" required></label>
-    <p class="err-t" role="alert"></p>
-    <button class="btn btn-red btn-lg">Salvar nova senha</button></form>`
-   : `<p class="auth-alt"><a href="/entrar?aba=recuperar" data-link>Enviar novo link</a></p>`}
-  </div></div></section>`);
   shell(`<section class="auth"><div class="wrap"><div class="auth-card">
    <div class="auth-tabs" role="tablist"><a role="tab" aria-selected="${tab === 'entrar'}" class="${tab === 'entrar' ? 'on' : ''}" href="${authUrl()}" data-link>Entrar</a><a role="tab" aria-selected="${tab === 'cadastro'}" class="${tab === 'cadastro' ? 'on' : ''}" href="${authUrl('cadastro')}" data-link>Criar conta</a></div>
    <h1>${tab === 'cadastro' ? 'Crie sua conta' : 'Bem-vindo de volta'}</h1>
@@ -809,7 +794,6 @@ function pgAuth() {
    : `<form data-form="signin" novalidate>
     <label class="af"><span>E-mail</span><input name="email" type="email" autocomplete="username" placeholder="voce@email.com" maxlength="120" required></label>
     <label class="af"><span>Senha</span><input name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required></label>
-    <p class="auth-alt" style="text-align:right;margin:-4px 2px 14px"><a href="/entrar?aba=recuperar" data-link>Esqueceu a senha?</a></p>
     <p class="err-t" role="alert"></p><p class="ok-t" role="status"></p>
     <button class="btn btn-red btn-lg" ${S.sb ? '' : 'disabled'}>Entrar</button></form>
     <p class="auth-alt">Ainda não tem conta? <a href="${authUrl('cadastro')}" data-link>Criar conta grátis</a></p>`}
@@ -1068,15 +1052,6 @@ document.addEventListener('submit', async e => {
       const { data, error } = await S.sb.auth.signInWithPassword({ email: fd.get('email').trim(), password: fd.get('password') });
       if (error) { b.disabled = false; return setErr(/confirm/i.test(error.message) ? 'Confirme seu e-mail antes de entrar (veja sua caixa de entrada).' : 'E-mail ou senha incorretos.'); }
       await setUser(data.user); toast('Bem-vindo!'); await afterAuth(); }
-    else if (k === 'recover') { const email = fd.get('email').trim(), b = $('button', f); setErr(''); $('.ok-t', f).textContent = '';
-      if (!/^\S+@\S+\.\S+$/.test(email)) return setErr('Informe um e-mail válido.'); b.disabled = true;
-      const { error } = await S.sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/entrar?aba=redefinir' }); b.disabled = false;
-      if (error) return setErr(/rate|seconds|limit/i.test(error.message) ? 'Aguarde um minuto antes de pedir outro link.' : 'Não foi possível enviar o link. Tente novamente.');
-      $('.ok-t', f).textContent = 'Se este e-mail tiver cadastro, enviamos um link para criar a nova senha. Confira também o spam.'; f.reset(); }
-    else if (k === 'reset') { const a = fd.get('pw'), c = fd.get('pw2'); setErr(''); if (a.length < 8) return setErr('A senha precisa ter pelo menos 8 caracteres.'); if (a !== c) return setErr('As senhas não coincidem.');
-      const b = $('button', f); b.disabled = true; const { error } = await S.sb.auth.updateUser({ password: a }); b.disabled = false;
-      if (error) return setErr(/different|same/i.test(error.message) ? 'Escolha uma senha diferente da atual.' : 'Não foi possível salvar. Peça um novo link.');
-      toast('Senha atualizada!'); go('/conta', true); }
     else if (k === 'signup') { const b = $('button', f), name = fd.get('name').trim(), email = fd.get('email').trim(), pw = fd.get('password'); setErr(''); $('.ok-t', f).textContent = '';
       if (name.length < 2) return setErr('Informe seu nome.'); if (!/^\S+@\S+\.\S+$/.test(email)) return setErr('Informe um e-mail válido.');
       if (pw.length < 8) return setErr('A senha precisa ter pelo menos 8 caracteres.'); if (pw !== fd.get('password2')) return setErr('As senhas não coincidem.'); if (!fd.get('terms')) return setErr('Aceite os termos para continuar.');
@@ -1129,7 +1104,7 @@ window.addEventListener('popstate', route);
   if (CONFIGURED) {
     try { S.sb = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
       const { data } = await S.sb.auth.getSession(); await setUser(data.session?.user); await loadShared();
-      S.sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') setTimeout(async () => { await setUser((await S.sb.auth.getSession()).data.session?.user); go('/entrar?aba=redefinir', true); }, 0); if (ev === 'SIGNED_OUT') { S.user = null; S.isAdmin = false; S.favs = new Set(); } });
+      S.sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { S.user = null; S.isAdmin = false; S.favs = new Set(); } });
     } catch (e) { console.error(e); }
   }
   route();
