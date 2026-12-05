@@ -6,8 +6,7 @@ Hospedagem: **Netlify** (site estático, sem build). Versionamento: **GitHub**.
 ```
 index.html            app completo (site público + /admin)
 config.js             URL e chave pública do Supabase  ← você edita
-schema.sql            tabelas, índices, RLS, storage, categorias iniciais
-*.png, *.webp        logo, ícone, fundos e artes das categorias
+schema.sql   tabelas, índices, RLS, storage, categorias iniciais
 netlify.toml          redirects (URLs amigáveis), headers de segurança
 ```
 

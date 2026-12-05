@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GB Achados — Ofertas masculinas | Descubra. Compare. Economize.</title>
+<title>GB Achados — Ofertas masculinas | Descubra. Aproveite. Economize.</title>
 <meta name="description" content="GB Achados reúne as melhores ofertas masculinas da Shopee e do Mercado Livre: tecnologia, moda, barba, relógios, games e mais.">
 <meta name="theme-color" content="#0D0D0D">
 <link rel="icon" href="/favicon.png">
@@ -175,7 +175,10 @@ body.pub{--bg:#0b0b0c;--s1:#121214;--s2:#1a1a1d;--line:rgba(255,255,255,.09);--t
 .deal .bd{padding:10px 4px 4px}.deal b{display:block;font-size:.86rem;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}.deal .pr{display:flex;align-items:baseline;gap:8px;margin-top:6px}.deal .pr strong{font-family:Outfit,sans-serif;font-size:1.35rem}.deal .pr s{color:var(--mut);font-size:.78rem}
 .deal .badge{position:absolute;top:8px;left:8px}.d1{left:0;top:70px;transform:rotate(-6deg);z-index:2}.d2{right:2%;top:0;transform:rotate(5deg);z-index:1}.d3{display:none}
 /* faixa em movimento */
-.ticker{overflow:hidden;border-block:1px solid var(--line);background:#0e0e10;position:relative;z-index:2}.tk{display:flex;width:max-content;animation:tk 38s linear infinite;padding:14px 0}.tk span{font-family:Outfit,sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35);white-space:nowrap;padding:0 22px}.tk b{color:var(--red);-webkit-text-stroke:0;margin-left:22px}
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:linear-gradient(180deg,#0f0f11,#09090a);position:relative;z-index:2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tk{display:flex;align-items:center;width:max-content;animation:tk 44s linear infinite;padding:17px 0}
+.tk span{display:flex;align-items:center;font-family:Outfit,Inter,sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:.34em;text-transform:uppercase;color:#d7d9df;white-space:nowrap;padding-left:34px}
+.tk span b{display:block;width:7px;height:7px;margin-left:34px;background:var(--red);transform:rotate(45deg);border-radius:1px;box-shadow:0 0 12px rgba(255,26,26,.8)}
 @keyframes tk{to{transform:translateX(-50%)}}
 /* faixa de categorias */
 .cstrip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(112px,1fr);gap:8px;overflow-x:auto;scrollbar-width:none;margin:28px 0 0;padding:6px 2px}.cstrip::-webkit-scrollbar{display:none}
@@ -232,7 +235,7 @@ section.sec{padding:52px 0 4px}.pub .sec-h{margin-bottom:22px}.pub .sec-h h2{fon
  .pub .nv,.pub .ub .soc,.ub-in>span:nth-child(n+3){display:none}.pub .hd{flex-wrap:wrap;gap:10px;padding:10px 16px}.pub .logo{flex:1}.pub .search{order:5;flex-basis:100%;margin:0}
  .hero2-in{grid-template-columns:1fr;min-height:0;gap:10px;padding-top:34px;padding-bottom:40px}.h2-art{min-height:300px;order:2}.d1{left:4%;top:20px}.d2{right:4%;top:60px;display:block}.deal{width:180px}
  .cat-lay{grid-template-columns:1fr}.fside{display:none;position:static}.fside.open{display:block}.fbtn{display:inline-flex}.chead-img{height:130px}
- .trust{grid-template-columns:1fr}.pub footer .cols{grid-template-columns:1fr 1fr}.tk span{font-size:1.05rem}
+ .trust{grid-template-columns:1fr}.pub footer .cols{grid-template-columns:1fr 1fr}.tk span{font-size:.82rem;letter-spacing:.28em;padding-left:24px}.tk span b{margin-left:24px}
 }
 @media(max-width:560px){
  .pub .hd,.wrap{padding-left:16px;padding-right:16px}.ub-in{gap:12px}.h2-txt p{font-size:1rem}.h2-cta .btn{flex:1}.h2-art{min-height:270px}.deal{width:158px;padding:8px}.d1{left:0}.d2{right:0}.deal .pr strong{font-size:1.1rem}
@@ -398,6 +401,93 @@ html,body{overflow-x:clip}
 @media(max-width:760px){.pub footer.site{margin-top:44px;padding:18px 0}.foot-min{gap:12px}.foot-min img{height:26px}.foot-min small{font-size:.74rem}.acct{padding-top:18px}.acct-head{padding:20px 18px;gap:14px;flex-wrap:wrap}.acct-head .acc-av{width:60px;height:60px;font-size:1.6rem}.acct-id h1{font-size:1.25rem}.acct-badge{order:3}
  .acct-body{grid-template-columns:1fr}.acct-tabs{flex-direction:row;padding:6px;border-radius:999px}.acct-tabs a{flex:1;justify-content:center;padding:11px 10px;border-radius:999px}.acct-tabs a.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
  .acct-panel{padding:22px 18px;border-radius:22px}.pf-meta{grid-template-columns:1fr}.pf-act .btn{width:100%}.pf-out{flex-direction:column;align-items:stretch;text-align:center}}
+/* ===== ADMIN DARK PREMIUM ===== */
+body:not(.pub){--line:rgba(255,255,255,.09);background:#08080a;color:#e9eaee}
+body:not(.pub) h1,body:not(.pub) h2,body:not(.pub) h3{color:#fff}
+body:not(.pub) .adm{background:radial-gradient(900px 480px at 85% -10%,rgba(255,26,26,.10),transparent 60%),#08080a;grid-template-columns:268px 1fr}
+body:not(.pub) .side{background:linear-gradient(180deg,rgba(22,22,26,.95),rgba(12,12,14,.98));border-right:1px solid var(--line);padding:22px 14px;gap:3px;overflow-y:auto}
+body:not(.pub) .side .lg{display:flex;flex-direction:column;gap:8px;padding:4px 8px 20px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+body:not(.pub) .side .lg img{background:none;border-radius:0;padding:0;height:46px;width:auto;align-self:flex-start}
+body:not(.pub) .side .lg span{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#7d808a;font-weight:600}
+body:not(.pub) .side-l{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#5f626c;font-weight:700;padding:14px 12px 6px}
+body:not(.pub) .side a,body:not(.pub) .side button.nl{color:#aeb1ba;font-size:.92rem;padding:11px 12px;border-radius:12px;transition:.2s}
+body:not(.pub) .side a .i,body:not(.pub) .side button.nl .i{width:19px;height:19px;flex:none}
+body:not(.pub) .side a:hover,body:not(.pub) .side button.nl:hover{background:rgba(255,255,255,.06);color:#fff}
+body:not(.pub) .side a.on{background:linear-gradient(135deg,#ff2a2a,#c70000);color:#fff;box-shadow:0 8px 22px -8px rgba(255,26,26,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+body:not(.pub) .side-u{display:flex;align-items:center;gap:10px;padding:12px;margin:10px 0 6px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);min-width:0}
+body:not(.pub) .side-u .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff2a2a,#8f0000);color:#fff;font-weight:800;flex:none}
+body:not(.pub) .side-u div:last-child{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+body:not(.pub) .side-u b{font-size:.85rem;color:#fff}body:not(.pub) .side-u span{font-size:.72rem;color:#7d808a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body:not(.pub) .side button.nl{color:#ff6b6b}body:not(.pub) .side button.nl:hover{background:rgba(255,26,26,.12);color:#ff8585}
+body:not(.pub) .am{padding:34px 36px}
+body:not(.pub) .am-h{margin-bottom:26px;align-items:flex-end}
+body:not(.pub) .am-h small{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:6px}
+body:not(.pub) .am-h h1{font-size:2rem;letter-spacing:-.01em}
+body:not(.pub) .am-a{display:flex;gap:10px;flex-wrap:wrap}
+body:not(.pub) .kpi,body:not(.pub) .panel,body:not(.pub) .tw,body:not(.pub) .filters,body:not(.pub) .empty{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);color:#e9eaee}
+body:not(.pub) .kpi{position:relative;overflow:hidden;padding:20px}
+body:not(.pub) .kpi i{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.06);color:#c9ccd4;margin-bottom:14px}
+body:not(.pub) .kpi i .i{width:19px;height:19px}
+body:not(.pub) .kpi span{color:#8b8e98;font-size:.72rem;letter-spacing:.1em}
+body:not(.pub) .kpi b{color:#fff;font-size:2.1rem;font-family:Outfit,Inter,system-ui,sans-serif;font-weight:700}
+body:not(.pub) .kpi.red{border-color:rgba(255,26,26,.35);background:linear-gradient(160deg,rgba(255,26,26,.22),rgba(255,26,26,.04))}
+body:not(.pub) .kpi.red i{background:rgba(255,26,26,.18);color:#ff5252}body:not(.pub) .kpi.red b{color:#ff4040}
+body:not(.pub) .panel h3{font-size:1rem;margin-bottom:16px}
+body:not(.pub) .bars{border-bottom-color:var(--line)}
+body:not(.pub) .bars div{background:linear-gradient(180deg,#ff3a3a,#8f0000);opacity:.95}body:not(.pub) .bars div:hover{background:#fff}
+body:not(.pub) .bars-x{color:#6f727c}
+body:not(.pub) .donut:after{background:#121214}
+body:not(.pub) .lg2{color:#c3c6ce}
+body:not(.pub) table{color:#dcdee4}
+body:not(.pub) th{background:rgba(255,255,255,.035);color:#8b8e98;border-bottom:1px solid var(--line)}
+body:not(.pub) td{border-bottom:1px solid rgba(255,255,255,.06)}
+body:not(.pub) tbody tr:hover td{background:rgba(255,255,255,.03)}
+body:not(.pub) td img.th{background:#1a1a1d;border-color:var(--line)}
+body:not(.pub) .st.on{background:rgba(34,197,94,.14);color:#4ade80}
+body:not(.pub) .st.off{background:rgba(255,255,255,.08);color:#9a9da6}
+body:not(.pub) .ibtn{background:rgba(255,255,255,.05);border-color:var(--line);color:#c9ccd4}
+body:not(.pub) .ibtn:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+body:not(.pub) .ibtn.on{color:#ff5252;border-color:rgba(255,26,26,.5);background:rgba(255,26,26,.1)}
+body:not(.pub) input,body:not(.pub) select,body:not(.pub) textarea{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:12px}
+body:not(.pub) input::placeholder,body:not(.pub) textarea::placeholder{color:#6f727c}
+body:not(.pub) input:focus,body:not(.pub) select:focus,body:not(.pub) textarea:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 3px rgba(255,26,26,.2)}
+body:not(.pub) select option{background:#18181b;color:#fff}
+body:not(.pub) label{color:#aeb1ba}
+body:not(.pub) .filters{padding:14px;border-radius:16px}
+body:not(.pub) .btn:not(.btn-red){background:rgba(255,255,255,.07);color:#fff;border:1px solid var(--line)}
+body:not(.pub) .btn:not(.btn-red):hover{background:rgba(255,255,255,.12)}
+body:not(.pub) .btn-red{background:linear-gradient(135deg,#ff2a2a,#c70000);color:#fff;border:0;box-shadow:0 10px 24px -10px rgba(255,26,26,.8)}
+body:not(.pub) .empty{border-style:dashed;color:#8b8e98}
+body:not(.pub) .notice{background:rgba(255,170,0,.1);border-color:rgba(255,170,0,.3);color:#ffc860}
+body:not(.pub) .hint{background:rgba(255,255,255,.04);border:1px solid var(--line);color:#9a9da6}
+body:not(.pub) .modal-bg{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+body:not(.pub) .modal{background:linear-gradient(180deg,#1a1a1e,#111113);border:1px solid var(--line);color:#e9eaee;box-shadow:0 30px 80px -20px #000}
+body:not(.pub) .imgp img{background:#1a1a1d;border-color:var(--line)}
+body:not(.pub) .toast{background:#1c1c20;border:1px solid var(--line);color:#fff}
+body:not(.pub) a{color:inherit}
+body:not(.pub) .imgp *,body:not(.pub) code{color:inherit}
+/* login */
+body:not(.pub) .login{background:radial-gradient(700px 420px at 80% 0%,rgba(255,26,26,.22),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(255,26,26,.08),transparent 60%),#08080a}
+body:not(.pub) .login .box{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:0 40px 90px -30px #000,inset 0 1px 0 rgba(255,255,255,.12);padding:38px 34px;max-width:420px;text-align:center}
+body:not(.pub) .login img{height:56px;margin:0 auto 18px}
+body:not(.pub) .login .lock{width:46px;height:46px;border-radius:14px;margin:0 auto 14px;display:grid;place-items:center;background:rgba(255,26,26,.15);color:#ff4a4a;border:1px solid rgba(255,26,26,.3)}
+body:not(.pub) .login h2{font-size:1.4rem}body:not(.pub) .login .lsub{color:#8b8e98;margin:4px 0 22px;font-size:.9rem}
+body:not(.pub) .login .f{text-align:left;margin-bottom:14px}
+body:not(.pub) .login .err-t{color:#ff6b6b;font-size:.85rem;min-height:1.2em;margin-bottom:8px}
+body:not(.pub) .login .lback{margin-top:18px;font-size:.85rem}body:not(.pub) .login .lback a{color:#8b8e98}body:not(.pub) .login .lback a:hover{color:#fff}
+/* mobile */
+@media(max-width:900px){
+ body:not(.pub) .adm{grid-template-columns:1fr}
+ body:not(.pub) .mtop{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:60;padding:10px 14px;background:rgba(10,10,12,.82);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid var(--line)}
+ body:not(.pub) .mtop img{height:32px;width:auto;max-width:none;background:none;border-radius:0;padding:0;object-fit:contain}
+ body:not(.pub) .mtop button{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#fff;display:grid;place-items:center;order:2;margin-left:auto}
+ body:not(.pub) .mtop-t{display:none}
+ body:not(.pub) .side{position:fixed;inset:0 auto 0 0;width:282px;max-width:86vw;z-index:90;transform:translateX(-102%);transition:transform .28s ease;height:100dvh}
+ body:not(.pub) .side.open{transform:none;box-shadow:30px 0 80px rgba(0,0,0,.7)}
+ body:not(.pub) .am{padding:20px 16px 40px}body:not(.pub) .am-h h1{font-size:1.55rem}
+ body:not(.pub) .panels{grid-template-columns:1fr}
+ body:not(.pub) .kpis{grid-template-columns:repeat(2,1fr)}body:not(.pub) .kpi b{font-size:1.7rem}
+}
 </style>
 </head>
 <body>
@@ -451,11 +541,11 @@ function modal(html) { const b = document.createElement('div'); b.className = 'm
 const ask = (msg, ok = 'Confirmar') => new Promise(res => { const m = modal(`<h3>Confirmação</h3><p>${esc(msg)}</p><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px"><button class="btn btn-ghost" data-r="0">Cancelar</button><button class="btn btn-red" data-r="1">${esc(ok)}</button></div>`);
   m.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { m.remove(); res(b.dataset.r === '1'); } }); });
 function setMeta({ title, desc, image, noindex, ld } = {}) {
-  document.title = title ? `${title} | ${SITE}` : 'GB Achados — Ofertas masculinas | Descubra. Compare. Economize.';
+  document.title = title ? `${title} | ${SITE}` : 'GB Achados — Ofertas masculinas | Descubra. Aproveite. Economize.';
   const d = desc || 'GB Achados reúne as melhores ofertas masculinas da Shopee e do Mercado Livre.';
   const set = (sel, attr, val) => { let e = $(sel); if (!e) { e = document.createElement('meta'); const [k, v] = attr; e.setAttribute(k, v); document.head.append(e); } e.setAttribute('content', val); };
   set('meta[name=description]', ['name', 'description'], d); set('meta[property="og:title"]', ['property', 'og:title'], document.title); set('meta[property="og:description"]', ['property', 'og:description'], d);
-  set('meta[property="og:type"]', ['property', 'og:type'], 'website'); set('meta[property="og:image"]', ['property', 'og:image'], image || location.origin + '/logo.png');
+  set('meta[property="og:type"]', ['property', 'og:type'], 'website'); set('meta[property="og:image"]', ['property', 'og:image'], image || location.origin + '/logo-light.png');
   set('meta[name=robots]', ['name', 'robots'], noindex ? 'noindex,nofollow' : 'index,follow');
   let l = $('link[rel=canonical]'); if (!l) { l = document.createElement('link'); l.rel = 'canonical'; document.head.append(l); } l.href = location.origin + location.pathname;
   $('#ld')?.remove(); if (ld) { const s = document.createElement('script'); s.id = 'ld'; s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.append(s); }
@@ -555,7 +645,7 @@ function promo(b) {
 function heroHtml(deals = []) {
   const d = deals.slice(0, 3);
   const dl = d.map((p, i) => { const off = discount(p); return `<a class="deal d${i + 1}" href="/produto/${esc(p.slug)}" data-link aria-label="${esc(p.name)}"><span class="im"><img src="${esc(p.image_url)}" alt="" width="200" height="200" ${i ? 'loading="lazy"' : ''}>${off ? `<span class="badge">-${off}%</span>` : ''}</span><span class="bd"><b>${esc(p.name)}</b><span class="pr"><strong>${brl(p.current_price)}</strong>${off ? `<s>${brl(p.previous_price)}</s>` : ''}</span></span></a>`; }).join('');
-  const tk = '<span>Descubra<b>/</b></span><span>Compare<b>/</b></span><span>Economize<b>/</b></span>'.repeat(6);
+  const tk = '<span>Descubra<b></b></span><span>Aproveite<b></b></span><span>Economize<b></b></span>'.repeat(6);
   return `<section class="hero2"><div class="wrap hero2-in"><div class="h2-txt">
   <h1>Achados masculinos que <em>valem a pena.</em></h1><p>Moda, tecnologia, acessórios e muito mais, em um só lugar. Produtos selecionados, oportunidades especiais e preços que merecem sua atenção.</p>
   <div class="h2-cta"><a class="btn btn-red btn-lg" href="/ofertas" data-link>Explorar ofertas ${ic('arrow')}</a><a class="btn btn-ghost btn-lg" href="/ofertas-do-dia" data-link>Ofertas do dia</a></div>
@@ -625,7 +715,7 @@ async function pgProduct(slug) {
   ${rel.length ? `<section class="sec"><div class="sec-h"><h2>Ofertas relacionadas</h2></div><div class="grid">${rel.map(card).join('')}</div></section>` : ''}</div>`);
 }
 const STATIC = {
-  sobre: ['Sobre o GB Achados', `<p>O GB Achados é um portal de ofertas voltado ao público masculino. Selecionamos produtos da Shopee e do Mercado Livre — tecnologia, moda, cuidados pessoais, relógios, games e mais — para que você encontre boas oportunidades em um só lugar.</p><p><b>Descubra. Compare. Economize.</b></p><p>O GB Achados não vende produtos: ao clicar em “Ir para a oferta” você é levado à loja oficial, onde a compra é concluída e onde valem os preços, prazos, garantias e políticas da própria plataforma.</p>`],
+  sobre: ['Sobre o GB Achados', `<p>O GB Achados é um portal de ofertas voltado ao público masculino. Selecionamos produtos da Shopee e do Mercado Livre — tecnologia, moda, cuidados pessoais, relógios, games e mais — para que você encontre boas oportunidades em um só lugar.</p><p><b>Descubra. Aproveite. Economize.</b></p><p>O GB Achados não vende produtos: ao clicar em “Ir para a oferta” você é levado à loja oficial, onde a compra é concluída e onde valem os preços, prazos, garantias e políticas da própria plataforma.</p>`],
   contato: ['Contato', null],
   privacidade: ['Política de privacidade', `<p>Respeitamos a sua privacidade. Este site não exige cadastro de visitantes e <b>não coleta dados pessoais</b> como nome, e-mail ou CPF.</p><h2>O que registramos</h2><p>Ao clicar em uma oferta, registramos apenas o produto, a plataforma e a data/hora do clique, para fins estatísticos. Não armazenamos seu IP nem informações que identifiquem você.</p><h2>Sites de terceiros</h2><p>Ao ser direcionado à Shopee ou ao Mercado Livre, passam a valer as políticas de privacidade dessas plataformas, que podem usar cookies próprios e de afiliados.</p><h2>Área administrativa</h2><p>Administradores autenticados têm sessão protegida pelo Supabase Auth.</p><p><i>Revise este texto com um profissional jurídico para adequá-lo à LGPD e à sua operação.</i></p>`],
   termos: ['Termos de uso', `<p>Ao usar o GB Achados você concorda com estes termos.</p><h2>Natureza do serviço</h2><p>O GB Achados é um divulgador de ofertas. Não somos responsáveis pela venda, entrega, garantia ou atendimento dos produtos, que são de responsabilidade das lojas.</p><h2>Preços e disponibilidade</h2><p>Os valores exibidos refletem o momento do cadastro/atualização e podem mudar ou acabar sem aviso. O preço válido é sempre o exibido na loja no momento da compra.</p><h2>Propriedade</h2><p>Marcas e imagens de produtos pertencem aos seus respectivos titulares.</p><p><i>Revise este texto com um profissional jurídico.</i></p>`],
@@ -653,12 +743,15 @@ async function goOffer(btn) {
 const ADM_NAV = [['/admin', 'Dashboard', 'home'], ['/admin/produtos', 'Produtos', 'box'], ['/admin/categorias', 'Categorias', 'grid'], ['/admin/banners', 'Banners', 'image'], ['/admin/cliques', 'Cliques', 'click'], ['/admin/configuracoes', 'Configurações', 'gear']];
 function admShell(inner, title, actions = '') {
   document.body.classList.remove('pub');
-  const p = location.pathname.replace(/\/$/, '') || '/admin';
-  $('#app').innerHTML = `<div class="mtop"><button data-action="side" aria-label="Menu">${ic('menu')}</button><img src="/logo.png" alt="GB Achados"></div>
-  <div class="adm"><aside class="side" id="side"><div class="lg"><img src="/logo.png" alt="GB Achados"></div>
-  ${ADM_NAV.map(([h, l, i]) => `<a href="${h}" data-link class="${p === h || (h !== '/admin' && p.startsWith(h)) ? 'on' : ''}">${ic(i)} ${l}</a>`).join('')}
-  <a href="/" data-link target="_blank">${ic('ext')} Ver site</a><span class="sp"></span><button class="nl" data-action="logout">${ic('out')} Sair</button></aside>
-  <main class="am"><div class="am-h"><h1>${title}</h1><div>${actions}</div></div>${inner}</main></div>`;
+  const p = location.pathname.replace(/\/$/, '') || '/admin', em = S.user?.email || '';
+  $('#app').innerHTML = `<div class="mtop"><button data-action="side" aria-label="Menu">${ic('menu')}</button><img src="/logo-light.png" alt="GB Achados"><span class="mtop-t">${title}</span></div>
+  <div class="adm"><aside class="side" id="side"><div class="lg"><img src="/logo-light.png" alt="GB Achados"><span>Painel administrativo</span></div>
+  <p class="side-l">Gerenciar</p>
+  ${ADM_NAV.map(([h, l, i]) => `<a href="${h}" data-link class="${p === h || (h !== '/admin' && p.startsWith(h)) ? 'on' : ''}">${ic(i)}<span>${l}</span></a>`).join('')}
+  <p class="side-l">Site</p><a href="/" data-link target="_blank">${ic('ext')}<span>Ver site</span></a><span class="sp"></span>
+  <div class="side-u"><div class="av">${esc((em.charAt(0) || 'A').toUpperCase())}</div><div><b>Administrador</b><span title="${esc(em)}">${esc(em)}</span></div></div>
+  <button class="nl" data-action="logout">${ic('out')}<span>Sair da conta</span></button></aside>
+  <main class="am"><div class="am-h"><div><small>Painel administrativo</small><h1>${title}</h1></div><div class="am-a">${actions}</div></div>${inner}</main></div>`;
 }
 const admLoading = t => admShell('<div class="sk"></div>', t);
 
@@ -719,11 +812,11 @@ function pgAccount() {
 function pgLogin() {
   document.body.classList.remove('pub');
   setMeta({ title: 'Entrar', noindex: true });
-  $('#app').innerHTML = `<div class="login"><form class="box" data-form="login"><img src="/logo.png" alt="GB Achados"><h2 style="text-align:center;margin-bottom:4px">Painel administrativo</h2><p style="text-align:center;color:#777;margin:0 0 20px">Acesso restrito</p>
+  $('#app').innerHTML = `<div class="login"><form class="box" data-form="login"><img src="/logo-light.png" alt="GB Achados"><div class="lock">${ic('shield')}</div><h2>Painel administrativo</h2><p class="lsub">Acesso restrito à equipe</p>
   ${S.sb ? '' : '<div class="notice">Configure o <code>config.js</code> com as chaves do Supabase para habilitar o login.</div>'}
-  <div class="f"><label for="em">E-mail</label><input id="em" name="email" type="email" autocomplete="username" required></div>
-  <div class="f"><label for="pw">Senha</label><input id="pw" name="password" type="password" autocomplete="current-password" required minlength="6"></div>
-  <p class="err-t" id="lerr" role="alert"></p><button class="btn btn-red" style="width:100%" ${S.sb ? '' : 'disabled'}>Entrar</button><p style="text-align:center;margin:16px 0 0"><a href="/" data-link style="color:#777;font-size:.9rem">← Voltar ao site</a></p></form></div>`;
+  <div class="f"><label for="em">E-mail</label><input id="em" name="email" type="email" autocomplete="username" placeholder="voce@email.com" required></div>
+  <div class="f"><label for="pw">Senha</label><input id="pw" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required minlength="6"></div>
+  <p class="err-t" id="lerr" role="alert"></p><button class="btn btn-red btn-lg" style="width:100%" ${S.sb ? '' : 'disabled'}>Entrar no painel</button><p class="lback"><a href="/" data-link>← Voltar ao site</a></p></form></div>`;
 }
 async function admRoute(path) {
   setMeta({ title: 'Painel', noindex: true });
@@ -752,11 +845,11 @@ async function admDash() {
     const top = {}; clicks.forEach(c => { const k = new Date(c.clicked_at).toLocaleDateString('sv'); if (k in days) days[k]++; const n = c.product_name || 'Produto removido'; top[n] = (top[n] || 0) + 1; });
     const vals = Object.values(days), max = Math.max(1, ...vals), topL = Object.entries(top).sort((a, b) => b[1] - a[1]).slice(0, 5), tmax = topL[0]?.[1] || 1;
     const sp = ck ? Math.round(cs / ck * 100) : 0, keys = Object.keys(days);
-    admShell(`<div class="kpis"><div class="kpi"><span>Produtos</span><b>${total}</b></div><div class="kpi"><span>Publicados</span><b>${pub}</b></div><div class="kpi"><span>Pausados</span><b>${pau}</b></div>
-    <div class="kpi red"><span>Total de cliques</span><b>${ck}</b></div><div class="kpi"><span>Cliques Shopee</span><b>${cs}</b></div><div class="kpi"><span>Cliques Mercado Livre</span><b>${cm}</b></div></div>
+    admShell(`<div class="kpis"><div class="kpi"><i>${ic('box')}</i><span>Produtos</span><b>${total}</b></div><div class="kpi"><i>${ic('eye')}</i><span>Publicados</span><b>${pub}</b></div><div class="kpi"><i>${ic('clock')}</i><span>Pausados</span><b>${pau}</b></div>
+    <div class="kpi red"><i>${ic('click')}</i><span>Total de cliques</span><b>${ck}</b></div><div class="kpi"><i>${ic('bag')}</i><span>Cliques Shopee</span><b>${cs}</b></div><div class="kpi"><i>${ic('tag')}</i><span>Cliques Mercado Livre</span><b>${cm}</b></div></div>
     <div class="panels"><div class="panel"><h3>Cliques nos últimos 30 dias</h3><div class="bars" role="img" aria-label="Gráfico de cliques por dia">${vals.map((v, i) => `<div style="height:${Math.max(v / max * 100, 1.5)}%" title="${keys[i].split('-').reverse().join('/')}: ${v} cliques"></div>`).join('')}</div>
      <div class="bars-x"><span>${keys[0].split('-').reverse().slice(0, 2).join('/')}</span><span>hoje</span></div></div>
-     <div class="panel"><h3>Cliques por plataforma</h3><div class="donut" style="background:${ck ? `conic-gradient(#EE4D2D 0 ${sp}%,#2d3277 ${sp}% 100%)` : '#eee'}"></div><div class="lg2"><span><i style="background:#EE4D2D"></i>Shopee — ${cs}</span><span><i style="background:#2d3277"></i>Mercado Livre — ${cm}</span></div></div></div>
+     <div class="panel"><h3>Cliques por plataforma</h3><div class="donut" style="background:${ck ? `conic-gradient(#EE4D2D 0 ${sp}%,#2d3277 ${sp}% 100%)` : 'rgba(255,255,255,.1)'}"></div><div class="lg2"><span><i style="background:#EE4D2D"></i>Shopee — ${cs}</span><span><i style="background:#2d3277"></i>Mercado Livre — ${cm}</span></div></div></div>
     <div class="panels" style="grid-template-columns:1fr 1fr"><div class="panel"><h3>Produtos mais acessados (30 dias)</h3>${topL.length ? topL.map(([n, v]) => `<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:.9rem;gap:10px"><span>${esc(n)}</span><b>${v}</b></div><div style="height:7px;background:#eee;border-radius:9px"><div style="height:100%;width:${v / tmax * 100}%;background:var(--red);border-radius:9px"></div></div></div>`).join('') : '<p style="color:#777">Sem cliques ainda.</p>'}</div>
      <div class="panel"><h3>Últimos produtos adicionados</h3>${(recent.data || []).length ? (recent.data).map(p => `<a href="/admin/produtos/${p.id}" data-link style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><img class="th" style="width:40px;height:40px;object-fit:contain;border:1px solid var(--line);border-radius:8px" src="${esc(p.image_url)}" alt=""><span style="flex:1;font-size:.9rem">${esc(p.name)}<br><small style="color:#888">${PLAT[p.platform]} · ${dt(p.created_at)}</small></span><span class="st ${p.status === 'published' ? 'on' : 'off'}">${p.status === 'published' ? 'Publicado' : 'Pausado'}</span></a>`).join('') : '<p style="color:#777">Nenhum produto cadastrado.</p>'}</div></div>
     <p class="hint">Atenção: cliques não representam necessariamente vendas ou comissões confirmadas. Consulte os painéis oficiais da Shopee e do Mercado Livre.</p>`, 'Dashboard', `<a class="btn btn-red" href="/admin/produtos/novo" data-link>${ic('plus')} Novo produto</a>`);
