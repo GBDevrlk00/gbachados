@@ -370,6 +370,34 @@ html,body{overflow-x:clip}
 @media(max-width:960px){.pub .ubtn{width:40px;padding:0;justify-content:center}.pub .ubtn .t{display:none}.pub .ubtn.on{padding:0}.pub .ubtn svg.i{width:20px;height:20px}.pub .ubtn.on .av{width:36px;height:36px}
  .pub header.site .hd{padding-right:6px}.auth{padding-top:20px}.auth-card{padding:26px 20px 24px;border-radius:26px}}
 @media(max-width:380px){.pub .ubtn{width:36px;height:36px}.pub .ubtn.on .av{width:32px;height:32px}.pub .acts{gap:6px}}
+
+/* ===== CONTA — perfil ===== */
+.pub footer.site{margin-top:60px;padding:34px 0 38px;background:#060607;border-top:1px solid var(--line)}
+.foot-min{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}.foot-min img{height:44px;width:auto}.foot-min small{color:#8e929c;font-size:.86rem}
+.acct{padding:30px 0 10px;min-height:calc(100vh - 300px)}.acct .wrap{max-width:900px}
+.acct-head{display:flex;align-items:center;gap:20px;padding:26px 28px;border-radius:26px;margin-bottom:18px;position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03)),rgba(16,8,10,.6);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 20px 50px rgba(0,0,0,.45)}
+.acct-head:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 140% at 0% -30%,rgba(255,50,40,.28),transparent 65%)}
+.acct-head .acc-av{width:76px;height:76px;font-size:2rem;flex:none;margin:0;box-shadow:0 8px 24px rgba(255,26,26,.4),inset 0 1px 0 rgba(255,255,255,.5)}
+.acct-id{min-width:0;flex:1}.acct-id h1{margin:0 0 4px;font-size:1.6rem;color:#fff;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acct-id p{margin:0;color:#aeb2bb;font-size:.95rem;overflow:hidden;text-overflow:ellipsis}
+.acct-badge{flex:none;padding:7px 14px;border-radius:999px;font-size:.78rem;font-weight:700;color:#ffb3ad;background:rgba(255,26,26,.14);border:1px solid rgba(255,90,80,.4)}
+.acct-body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}
+.acct-tabs{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.acct-tabs a{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:14px;font-weight:600;color:#c9ccd3;transition:.2s}.acct-tabs a svg.i{width:19px;height:19px}.acct-tabs a:hover{background:rgba(255,255,255,.07);color:#fff}
+.acct-tabs a.on{color:#fff;background:linear-gradient(180deg,rgba(255,60,50,.32),rgba(255,26,26,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 3px 0 0 #ff2a22}
+.acct-panel{padding:28px;border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),rgba(14,7,9,.6);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.2)}
+.pf h2{margin:0 0 4px;font-size:1.25rem;color:#fff}.pf-sub{margin:0 0 22px;color:#9ea3ad;font-size:.92rem}
+.pf .af input:disabled{opacity:.6;cursor:not-allowed}
+.pf-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 20px}.pf-meta div{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.pf-meta dt{font-size:.75rem;color:#9ea3ad;margin:0 0 4px;text-transform:uppercase;letter-spacing:.06em}.pf-meta dd{margin:0;color:#fff;font-weight:600;font-size:.95rem}
+.pf .err-t{color:#ff8a82;margin:0 0 10px;font-size:.88rem}.pf .err-t:empty{display:none}
+.pf-act{display:flex;justify-content:flex-end}.pf-act .btn{min-width:190px}
+.pf-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:22px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
+.pf-links a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;font-weight:600;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:.2s}.pf-links a:hover{border-color:rgba(255,90,80,.6);background:rgba(255,255,255,.1)}.pf-links svg.i{width:19px;height:19px;color:#ff5a50}
+.pf-out{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}.pf-out b{display:block;color:#fff}.pf-out span{color:#9ea3ad;font-size:.88rem}
+@media(max-width:760px){.acct{padding-top:18px}.acct-head{padding:20px 18px;gap:14px;flex-wrap:wrap}.acct-head .acc-av{width:60px;height:60px;font-size:1.6rem}.acct-id h1{font-size:1.25rem}.acct-badge{order:3}
+ .acct-body{grid-template-columns:1fr}.acct-tabs{flex-direction:row;padding:6px;border-radius:999px}.acct-tabs a{flex:1;justify-content:center;padding:11px 10px;border-radius:999px}.acct-tabs a.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+ .acct-panel{padding:22px 18px;border-radius:22px}.pf-meta{grid-template-columns:1fr}.pf-act .btn{width:100%}.pf-out{flex-direction:column;align-items:stretch;text-align:center}}
 </style>
 </head>
 <body>
@@ -484,13 +512,7 @@ function header() {
  <div class="mnav" id="mnav"><a href="/ofertas" data-link>Todas as ofertas</a><a href="/ofertas-do-dia" data-link>Ofertas do dia</a><a href="/categorias" data-link>Categorias</a><a href="/favoritos" data-link>Favoritos</a><a href="/pagina/sobre" data-link>Sobre</a>${S.user ? '<a class="mn-acc" href="/conta" data-link>Minha conta</a>' : '<a class="mn-acc" href="/entrar" data-link>Entrar</a><a class="mn-acc" href="/entrar?aba=cadastro" data-link>Criar conta</a>'}<div class="soc">${socials()}</div></div></header>`;
 }
 function footer() {
-  const em = S.settings.contact_email;
-  return `<footer class="site"><div class="wrap">
- <div class="trust"><div>${ic('shield')}<span><b>Links oficiais</b>Levamos você direto à loja</span></div><div>${ic('tag')}<span><b>Ofertas selecionadas</b>Curadoria da equipe GB Achados</span></div><div>${ic('bolt')}<span><b>Sem custo extra</b>Você paga o mesmo preço</span></div></div>
- <div class="cols"><div><img class="sym" src="/logo-light.png" alt="GB Achados" width="150" height="39"><p>Achados masculinos. Preços melhores.<br>Descubra. Compare. Economize.</p><div class="soc">${socials()}</div></div>
- <div><h4>Categorias</h4><ul>${S.cats.slice(0, 7).map(c => `<li><a href="/categoria/${esc(c.slug)}" data-link>${esc(c.name)}</a></li>`).join('') || '<li>—</li>'}</ul></div>
- <div><h4>Institucional</h4><ul><li><a href="/pagina/sobre" data-link>Sobre o GB Achados</a></li><li><a href="/pagina/contato" data-link>Contato</a></li><li><a href="/pagina/privacidade" data-link>Política de privacidade</a></li><li><a href="/pagina/termos" data-link>Termos de uso</a></li><li><a href="/pagina/afiliados" data-link>Aviso de afiliados</a></li></ul></div></div>
- <small>© ${new Date().getFullYear()} GB Achados. Todos os direitos reservados. Podemos receber uma comissão pelas compras feitas através dos links deste site, sem custo adicional para você. Preços e disponibilidade podem mudar na loja a qualquer momento. ${em ? `Contato: <a href="mailto:${esc(em)}">${esc(em)}</a>` : ''}</small></div></footer>`;
+  return `<footer class="site"><div class="wrap foot-min"><img src="/logo-light.png" alt="GB Achados" width="96" height="55"><small>© ${new Date().getFullYear()} · Todos os direitos reservados</small></div></footer>`;
 }
 const shell = inner => { document.body.classList.add('pub'); $('#app').innerHTML = header() + `<main id="main">${inner}</main>` + footer(); };
 
@@ -536,7 +558,7 @@ function heroHtml(deals = []) {
   const tk = '<span>Descubra<b>/</b></span><span>Compare<b>/</b></span><span>Economize<b>/</b></span>'.repeat(6);
   return `<section class="hero2"><div class="wrap hero2-in"><div class="h2-txt">
   <h1>Achados masculinos que <em>valem a pena.</em></h1><p>Moda, tecnologia, acessórios e muito mais, em um só lugar. Produtos selecionados, oportunidades especiais e preços que merecem sua atenção.</p>
-  <div class="h2-cta"><a class="btn btn-red btn-lg" href="/ofertas" data-link>Explorar ofertas ${ic('arrow')}</a><a class="btn btn-ghost btn-lg" href="/ofertas-do-dia" data-link>Ofertas do dia</a>${S.user ? `<a class="btn btn-ghost btn-lg" href="/conta" data-link>${ic('user')} Minha conta</a>` : `<a class="btn btn-glass btn-lg" href="/entrar?aba=cadastro" data-link>${ic('user')} Criar conta</a>`}</div>
+  <div class="h2-cta"><a class="btn btn-red btn-lg" href="/ofertas" data-link>Explorar ofertas ${ic('arrow')}</a><a class="btn btn-ghost btn-lg" href="/ofertas-do-dia" data-link>Ofertas do dia</a></div>
   <ul class="h2-pts"><li>Shopee</li><li>Mercado Livre</li><li>Links oficiais</li></ul></div>
   <div class="h2-art"><img class="ghost" src="/symbol.png" alt="" aria-hidden="true">${dl ? `<div class="deals">${dl}</div>` : ''}</div></div></section>
   <div class="ticker" aria-hidden="true"><div class="tk">${tk}</div></div>`;
@@ -669,14 +691,30 @@ function pgAuth() {
 }
 function pgAccount() {
   if (!S.user) return go('/entrar', true);
+  const tab = new URLSearchParams(location.search).get('aba') === 'seguranca' ? 'seguranca' : 'perfil';
   setMeta({ title: 'Minha conta', noindex: true });
-  const nm = userName(), since = S.user.created_at ? new Date(S.user.created_at).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }) : '';
-  shell(`<section class="auth"><div class="wrap"><div class="auth-card acc">
-   <div class="acc-av">${esc(nm.charAt(0).toUpperCase() || 'G')}</div>
-   <h1>${esc(S.user.user_metadata?.name || 'Minha conta')}</h1><p class="auth-sub">${esc(S.user.email || '')}${since ? `<br>Cliente desde ${esc(since)}` : ''}</p>
-   <div class="acc-links"><a href="/favoritos" data-link>${ic('heart')}<span>Meus favoritos</span></a><a href="/ofertas-do-dia" data-link>${ic('bolt')}<span>Ofertas do dia</span></a><a href="/ofertas" data-link>${ic('tag')}<span>Todas as ofertas</span></a>${S.isAdmin ? `<a href="/admin" data-link>${ic('shield')}<span>Painel administrativo</span></a>` : ''}</div>
-   <button class="btn btn-ghost btn-lg" data-action="logout" style="width:100%">Sair da conta</button>
-  </div></div></section>`);
+  const u = S.user, nm = (u.user_metadata?.name || '').toString(), shown = nm || u.email || '',
+    since = u.created_at ? new Date(u.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }) : '—';
+  const perfil = `<form class="pf" data-form="profile" novalidate>
+    <h2>Informações pessoais</h2><p class="pf-sub">Estes dados identificam a sua conta no GB Achados.</p>
+    <label class="af"><span>Nome</span><input name="name" type="text" value="${esc(nm)}" placeholder="Seu nome" maxlength="60" autocomplete="name"></label>
+    <label class="af"><span>E-mail</span><input type="email" value="${esc(u.email || '')}" disabled></label>
+    <dl class="pf-meta"><div><dt>Conta criada em</dt><dd>${esc(since)}</dd></div><div><dt>Tipo de conta</dt><dd>${S.isAdmin ? 'Administrador' : 'Cliente'}</dd></div></dl>
+    <p class="err-t" role="alert"></p>
+    <div class="pf-act"><button class="btn btn-red">Salvar alterações</button></div></form>
+   <div class="pf-links"><a href="/favoritos" data-link>${ic('heart')}<span>Meus favoritos</span></a>${S.isAdmin ? `<a href="/admin" data-link>${ic('shield')}<span>Painel administrativo</span></a>` : ''}</div>`;
+  const seg = `<form class="pf" data-form="password" novalidate>
+    <h2>Alterar senha</h2><p class="pf-sub">Use pelo menos 8 caracteres, misturando letras e números.</p>
+    <label class="af"><span>Nova senha</span><input name="pw" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Nova senha" required></label>
+    <label class="af"><span>Confirmar nova senha</span><input name="pw2" type="password" autocomplete="new-password" placeholder="Repita a nova senha" required></label>
+    <p class="err-t" role="alert"></p>
+    <div class="pf-act"><button class="btn btn-red">Atualizar senha</button></div></form>
+   <div class="pf-out"><div><b>Encerrar sessão</b><span>Sair da conta neste aparelho.</span></div><button class="btn btn-ghost" data-action="logout">Sair</button></div>`;
+  shell(`<section class="acct"><div class="wrap">
+   <div class="acct-head"><div class="acc-av">${esc(shown.charAt(0).toUpperCase() || 'G')}</div>
+    <div class="acct-id"><h1>${esc(nm || 'Minha conta')}</h1><p>${esc(u.email || '')}</p></div>${S.isAdmin ? '<span class="acct-badge">Administrador</span>' : ''}</div>
+   <div class="acct-body"><nav class="acct-tabs" aria-label="Minha conta"><a class="${tab === 'perfil' ? 'on' : ''}" href="/conta" data-link>${ic('user')}<span>Perfil</span></a><a class="${tab === 'seguranca' ? 'on' : ''}" href="/conta?aba=seguranca" data-link>${ic('shield')}<span>Segurança</span></a></nav>
+   <div class="acct-panel">${tab === 'perfil' ? perfil : seg}</div></div></div></section>`);
 }
 function pgLogin() {
   document.body.classList.remove('pub');
@@ -905,6 +943,8 @@ document.addEventListener('submit', async e => {
       if (data.session) { await setUser(data.user); toast('Conta criada! Bem-vindo.'); go('/conta'); }
       else if (data.user && data.user.identities && !data.user.identities.length) { b.disabled = false; setErr('Este e-mail já tem cadastro. Use "Entrar".'); }
       else { $('.ok-t', f).textContent = 'Conta criada! Enviamos um e-mail de confirmação: abra-o para ativar o acesso.'; f.reset(); b.disabled = false; } }
+    else if (k === 'profile') { const name = fd.get('name').trim(); if (name.length < 2) return setErr('Informe seu nome (mínimo 2 letras).'); const b = $('button', f); b.disabled = true;
+      const { data, error } = await S.sb.auth.updateUser({ data: { name } }); if (error) throw error; S.user = data.user; toast('Perfil atualizado.'); pgAccount(); }
     else if (k === 'product') await saveProduct(f);
     else if (k === 'cat') { const name = fd.get('name').trim(), img = fd.get('image_url').trim(), id = f.dataset.id; if (name.length < 2) return setErr('Informe o nome.'); if (img && !isHttps(img)) return setErr('Imagem: use uma URL https.');
       const v = { name, image_url: img || null, status: fd.get('active') ? 'active' : 'paused' }; if (!id) v.slug = slugify(name);
@@ -916,7 +956,7 @@ document.addEventListener('submit', async e => {
     else if (k === 'settings') { const rows = []; for (const [n, val] of fd) { const x = val.trim(); if (!x) continue; if (n !== 'contact_email' && !isHttps(x)) return setErr(`${n}: use um link https completo.`); rows.push({ key: n, value: x }); }
       const empty = [...fd].filter(([, v]) => !v.trim()).map(([n]) => n); if (empty.length) { const { error } = await S.sb.from('settings').delete().in('key', empty); if (error) throw error; }
       if (rows.length) { const { error } = await S.sb.from('settings').upsert(rows); if (error) throw error; } toast('Configurações salvas.'); await loadShared(); }
-    else if (k === 'password') { const a = fd.get('pw'), b = fd.get('pw2'); if (a !== b) return toast('As senhas não coincidem.', 'err'); const { error } = await S.sb.auth.updateUser({ password: a }); if (error) throw error; f.reset(); toast('Senha atualizada.'); }
+    else if (k === 'password') { const a = fd.get('pw'), b = fd.get('pw2'); if (a.length < 8) return setErr('A senha precisa ter pelo menos 8 caracteres.'); if (a !== b) return setErr('As senhas não coincidem.'); const { error } = await S.sb.auth.updateUser({ password: a }); if (error) throw error; f.reset(); toast('Senha atualizada.'); }
   } catch (x) { setErr(errMsg(x)); toast(errMsg(x), 'err'); $$('button[disabled]', f).forEach(b => b.disabled = false); }
 });
 
